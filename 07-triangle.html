@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 7 - Star triangle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <h1>Star triangle</h1>
+  <label>Rows: <input type="number" id="rows"></label>
+  <button id="drawBtn">Draw</button>
+  <br>
+  <pre id="shape"></pre>
+
+  <script>
+    function drawTriangle() {
+      const rows = parseInt(document.getElementById("rows").value, 10);
+      const out = document.getElementById("shape");
+      out.classList.remove("error");
+
+      if (isNaN(rows) || rows < 1 || rows > 100) {
+        out.textContent = "Enter a whole number from 1 to 100.";
+        out.classList.add("error");
+        return;
+      }
+
+      let text = "";
+      for (let i = 1; i <= rows; i++) {
+        text += "*".repeat(i) + "\n";
+      }
+      out.textContent = text;
+    }
+
+    document.getElementById("drawBtn").addEventListener("click", drawTriangle);
+   <a class="back" href="index.html">← Back to home</a>
+  </script>
+</body>
+</html>

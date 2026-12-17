@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 9 - Day and time</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <h1>Day and time</h1>
+  <p id="day"></p>
+  <p id="time"></p>
+
+  <script>
+    function showDayAndTime() {
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const now = new Date();
+
+      const dayName = days[now.getDay()];
+      let hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+
+      const mm = minutes < 10 ? "0" + minutes : minutes;
+      const ss = seconds < 10 ? "0" + seconds : seconds;
+
+      document.getElementById("day").textContent = "Today is: " + dayName + ".";
+      document.getElementById("time").textContent =
+        "Current time is: " + hours + " " + ampm + " : " + mm + " : " + ss;
+    }
+
+    showDayAndTime();
+    setInterval(showDayAndTime, 1000);
+   <a class="back" href="index.html">← Back to home</a>
+  </script>
+</body>
+</html>

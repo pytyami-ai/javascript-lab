@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 6 - Grade calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <h1>Grade calculator</h1>
+  <label>Name: <input type="text" id="studentName"></label>
+  <label>Mark: <input type="number" id="mark"></label>
+  <button id="gradeBtn">Get grade</button>
+  <p id="result"></p>
+
+  <script>
+    function getGrade() {
+      const name = document.getElementById("studentName").value.trim();
+      const markText = document.getElementById("mark").value;
+      const mark = parseFloat(markText);
+      const out = document.getElementById("result");
+      out.classList.remove("error");
+
+      if (name === "") {
+        out.textContent = "Please enter the student name.";
+        out.classList.add("error");
+        return;
+      }
+      if (markText === "" || isNaN(mark) || mark < 0 || mark > 100) {
+        out.textContent = "Mark must be a number from 0 to 100.";
+        out.classList.add("error");
+        return;
+      }
+
+      let grade;
+      if (mark >= 90) grade = "A";
+      else if (mark >= 80) grade = "B";
+      else if (mark >= 70) grade = "C";
+      else if (mark >= 60) grade = "D";
+      else grade = "F";
+
+      out.textContent = name + ": " + mark + " → " + grade;
+    }
+
+  
+  document.getElementById("gradeBtn").addEventListener("click", getGrade);
+   <a class="back" href="index.html">← Back to home</a>
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 4 - Read a link</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <h1>Read a link</h1>
+  <a id="myLink" href="https://www.example.com">Visit our college</a>
+  <button id="showBtn">Show href</button>
+  <p id="output"></p>
+
+  <script>
+    function showHref() {
+      const link = document.getElementById("myLink");
+      document.getElementById("output").textContent = link.getAttribute("href");
+    }
+
+    document.getElementById("showBtn").addEventListener("click", showHref);
+ <a class="back" href="index.html">← Back to home</a>
+</script>
+</body>
+</html>

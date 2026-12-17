@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 10 - Add to an array</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <h1>Add to an array</h1>
+  <input type="text" id="value" placeholder="Type a value">
+  <button id="addBtn">Add</button>
+  <button id="displayBtn">Display</button>
+  <p id="message"></p>
+  <div id="list"></div>
+
+  <script>
+    const items = [];  // start with an empty array
+    const input = document.getElementById("value");
+    const message = document.getElementById("message");
+
+    function addItem() {
+      const value = input.value.trim();
+      if (value === "") {
+        message.textContent = "Please type a value first.";
+        return;
+      }
+      items.push(value);
+      message.textContent = "";
+      input.value = "";
+      input.focus();
+    }
+
+    function displayItems() {
+      const list = document.getElementById("list");
+      list.textContent = "";
+
+      if (items.length === 0) {
+        list.textContent = "The array is empty.";
+        return;
+      }
+      for (let i = 0; i < items.length; i++) {
+        const line = document.createElement("p");
+        line.textContent = "Element " + i + " = " + items[i];
+        list.appendChild(line);
+      }
+    }
+
+    document.getElementById("addBtn").addEventListener("click", addItem);
+    document.getElementById("displayBtn").addEventListener("click", displayItems);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") addItem();
+    });
+  <a class="back" href="index.html">← Back to home</a>
+ </script>
+</body>
+</html>

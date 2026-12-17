@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+
+html {
+  min-height: 100%;
+  background: linear-gradient(135deg, #0f172a, #312e81 60%, #581c87) fixed;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #f1f5f9;
+  width: min(560px, 92%);
+  margin: 40px auto;
+  padding: 30px 24px 36px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+}
+
+h1 { color: #fbbf24; font-size: 30px; margin: 10px 0 24px; }
+p { line-height: 1.6; }
+a { color: #93c5fd; }
+
+.back {
+  display: block;
+  width: fit-content;
+  margin: 32px auto 0;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+.back:hover { background: rgba(255, 255, 255, 0.22); }
+
+button {
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 24px;
+  margin: 4px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #0f172a;
+  background: linear-gradient(135deg, #fbbf24, #f472b6);
+  transition: transform 0.15s;
+}
+button:hover { transform: translateY(-2px); }
+button:active { transform: scale(0.96); }
+
+input {
+  font-size: 16px;
+  padding: 10px 12px;
+  margin: 4px;
+  max-width: 100%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+input::placeholder { color: #94a3b8; }
+label { display: inline-block; margin: 6px 4px; }
+
+/* the places where results are shown */
+#count, #result, #greeting, #output, #day, #time {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fde68a;
+  margin-top: 20px;
+}
+#list { margin-top: 20px; }
+#list p { font-size: 20px; margin: 4px 0; }
+#message { min-height: 22px; }
+.error, #message { color: #fca5a5 !important; }
+
+pre {
+  display: inline-block;
+  text-align: left;
+  font-size: 20px;
+  color: #fbbf24;
+  margin: 20px 0 0;
+}
+
+/* when printing: plain white page, no buttons or back link */
+@media print {
+  html { background: #fff; }
+  body { background: #fff; color: #000; border: none; }
+  .back, button { display: none; }
+}

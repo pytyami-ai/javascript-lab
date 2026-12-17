@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 8 - Print the page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <h1>Print the page</h1>
+  <p>Some text to print. This page is used to practise the window.print() function.</p>
+  <p>JavaScript can control many things in the browser, and printing is one of them.</p>
+  <button id="printBtn">Print this page</button>
+
+  <script>
+    function printPage() {
+      window.print();
+    }
+
+    document.getElementById("printBtn").addEventListener("click", printPage);
+   <a class="back" href="index.html">← Back to home</a>
+  </script>
+</body>
+</html>
